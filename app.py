@@ -1,21 +1,58 @@
 from flask import Flask, redirect
 import subprocess
 import os
+import time
 
 app = Flask(__name__)
 
-@app.route("/")
-def redirect_to_stream():
-    video_url = "https://rutube.ru/live/video/3b7d1499da9396462bfd17282d758d30/"
+CACHE_FILE = "cached_url.txt"
+CACHE_TTL_SECONDS = 86400  # 24 часа
+
+VIDEO_URL = "https://rutube.ru/video/3b7d1499da9396462bfd17282d758d30"
+
+def is_cache_valid():
+    return os.path.exists(CACHE_FILE) and (time.time() - os.path.getmtime(CACHE_FILE)) < CACHE_TTL_SECONDS
+
+def get_cached_url():
+    with open(CACHE_FILE, "r") as f:
+        return f.read().strip()
+
+def update_cache():
     try:
-        result = subprocess.run(["yt-dlp", "-g", video_url], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, timeout=30)
-        stream_url = result.stdout.strip()
-        if stream_url.startswith("http"):
-            return redirect(stream_url, code=302)
+        result = subprocess.run(
+            ["python3", "-m", "yt_dlp", "-g", VIDEO_URL],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=30
+        )
+        if result.returncode == 0:
+            stream_url = result.stdout.strip()
+            if stream_url.startswith("http"):
+                with open(CACHE_FILE, "w") as f:
+                    f.write(stream_url)
+                return stream_url
+            else:
+                raise Exception("Неверный формат ответа от yt-dlp")
         else:
-            return "Ошибка: поток не найден", 500
+            raise Exception(f"yt-dlp stderr: {result.stderr.strip()}")
     except Exception as e:
-        return f"Ошибка при извлечении потока: {str(e)}", 500
+        return f"ERROR: {str(e)}"
+
+@app.route("/")
+def serve_stream():
+    if is_cache_valid():
+        url = get_cached_url()
+        if url.startswith("http"):
+            return redirect(url, code=302)
+        else:
+            return f"Ошибка чтения кэша: {url}", 500
+    else:
+        url = update_cache()
+        if url.startswith("http"):
+            return redirect(url, code=302)
+        else:
+            return f"Ошибка при получении новой ссылки: {url}", 500
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
