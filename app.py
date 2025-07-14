@@ -8,7 +8,7 @@ app = Flask(__name__)
 CACHE_FILE = "cached_url.txt"
 CACHE_TTL_SECONDS = 86400  # 24 часа
 
-VIDEO_URL = "https://rutube.ru/video/3b7d1499da9396462bfd17282d758d30"
+VIDEO_URL = "https://rutube.ru/live/video/3b7d1499da9396462bfd17282d758d30/"
 
 def is_cache_valid():
     return os.path.exists(CACHE_FILE) and (time.time() - os.path.getmtime(CACHE_FILE)) < CACHE_TTL_SECONDS
