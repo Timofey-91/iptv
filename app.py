@@ -1,5 +1,6 @@
 from flask import Flask, redirect
 import subprocess
+import os
 
 app = Flask(__name__)
 
@@ -17,4 +18,5 @@ def redirect_to_stream():
         return f"Ошибка при извлечении потока: {str(e)}", 500
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=10000)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
