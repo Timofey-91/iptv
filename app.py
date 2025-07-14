@@ -6,7 +6,7 @@ import time
 app = Flask(__name__)
 
 CACHE_FILE = "cached_url.txt"
-CACHE_TTL_SECONDS = 86400  # 24 часа
+CACHE_TTL_SECONDS = 691200  # 24 часа
 
 VIDEO_URL = "https://rutube.ru/live/video/09e51eefa939595a4ac67182c6fb3e4e/"
 
@@ -24,7 +24,7 @@ def update_cache():
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
-            timeout=30
+            timeout=50
         )
         if result.returncode == 0:
             stream_url = result.stdout.strip()
