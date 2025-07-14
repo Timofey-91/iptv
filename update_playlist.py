@@ -1,6 +1,6 @@
 import subprocess
 
-VIDEO_URL = "https://rutube.ru/play/embed/3b7d1499da9396462bfd17282d758d30"
+VIDEO_URL = "https://rutube.ru/live/video/3b7d1499da9396462bfd17282d758d30/"
 M3U_FILE = "playlist.m3u"
 
 def get_stream_url(video_url):
