@@ -8,7 +8,7 @@ app = Flask(__name__)
 def redirect_to_stream():
     video_url = "https://rutube.ru/live/video/3b7d1499da9396462bfd17282d758d30/"
     try:
-        result = subprocess.run(["yt-dlp", "-g", video_url], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, timeout=15)
+        result = subprocess.run(["yt-dlp", "-g", video_url], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, timeout=30)
         stream_url = result.stdout.strip()
         if stream_url.startswith("http"):
             return redirect(stream_url, code=302)
