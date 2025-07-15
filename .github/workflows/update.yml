@@ -1,13 +1,14 @@
-name: Update M3U from Rutube
+name: Update Rutube Stream
 
 on:
   schedule:
-    - cron: '0 */6 * * *' # каждые 4 дня
+    - cron: '0 9 * * 1'  # Понедельник в 9:00 UTC (можно поменять)
   workflow_dispatch:
 
 jobs:
-  update:
+  update-m3u:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -17,16 +18,16 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install requests
+      - name: Install dependencies
         run: pip install requests
 
-      - name: Run script
+      - name: Run update script
         run: python update_m3u.py
 
-      - name: Commit and push
+      - name: Commit and push changes
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add rutube.m3u
-          git commit -m "update rutube.m3u" || echo "No changes"
+          git commit -m "Auto update Rutube stream" || echo "No changes"
           git push
