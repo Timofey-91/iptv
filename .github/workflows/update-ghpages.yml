@@ -38,10 +38,10 @@ jobs:
               print("❌ Ошибка API:", e)
               sys.exit(1)
 
-          if "livestream" in data and "m3u8" in data["livestream"]:
-              url = data["livestream"]["m3u8"]
+          if "livestream" in data and "m3u8" in data["live_streams"]:
+              url = data["live_streams"]["m3u8"]
           else:
-              print("❌ Нет ключа ['livestream']['m3u8']")
+              print("❌ Нет ключа ['live_streams']['m3u8']")
               print(json.dumps(data, indent=2, ensure_ascii=False))
               sys.exit(1)
 
