@@ -1,10 +1,9 @@
 import requests
 
 streams = {
-    "09e51eefa939595a4ac67182c6fb3e4e": ("Кино и жизнь", "kanal1.m3u"),
-    "23c568b69e0eada33560850484223739": ("Kanal 2", "kanal2.m3u"),
-    "4965b7b928c4a143d708ab424be01d37": ("Киножелезо", "kanal3.m3u"),
-    "5fa486bf465c8735fff9f41b372610cc": ("Среда", "kanal4.m3u"),
+    "09e51eefa939595a4ac67182c6fb3e4e": ("Кино и жизнь", "kanal1.m3u8"),
+    "4965b7b928c4a143d708ab424be01d37": ("Киножелезо", "kanal2.m3u8"),
+    "5fa486bf465c8735fff9f41b372610cc": ("Среда", "kanal3.m3u8"),
 }
 
 headers = {
@@ -26,8 +25,7 @@ for video_id, (title, filename) in streams.items():
         with open(filename, "w", encoding="utf-8") as f:
             f.write("#EXTM3U\n")
             f.write("#EXT-X-VERSION:3\n")
-            f.write("EXT-X-TARGETDURATION:4\n")
-            f.write("#EXT-X-MEDIA-SEQUENCE:5412\n")
+            f.write("#EXT-X-STREAM-INF:PROGRAM-ID=1\n")
             f.write(f"{stream_url}\n")
 
         print(f"✅ {title}: {stream_url}")
