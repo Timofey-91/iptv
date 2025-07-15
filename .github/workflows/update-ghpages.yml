@@ -1,45 +1,66 @@
-name: Update and publish rutube.m3u to GitHub Pages
+name: Publish Rutube m3u to GitHub Pages
 
 on:
   schedule:
-    - cron: '0 9 * * 1'  # каждый понедельник 09:00 UTC
-  workflow_dispatch:
+    - cron: '0 9 * * 1'  # каждую неделю, понедельник 9:00 UTC
+  workflow_dispatch:     # запуск вручную
 
 jobs:
-  deploy:
+  publish:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout repo
+      - name: Клонирование репозитория
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Установка Python
         uses: actions/setup-python@v5
         with:
-          python-version: 3.11
+          python-version: '3.11'
 
-      - name: Install requests
+      - name: Установка requests
         run: pip install requests
 
-      - name: Get m3u8 and create rutube.m3u
+      - name: Создание rutube.m3u
         run: |
           python3 <<EOF
           import requests
-          video_id = "3b7d1499da9396462bfd17282d758d30"
-          api = f"https://rutube.ru/api/play/options/{video_id}/"
-          r = requests.get(api)
-          url = r.json()["video_balancer"]["m3u8"]
+          import sys
+          import json
+
+          VIDEO_ID = "3b7d1499da9396462bfd17282d758d30"
+          API_URL = f"https://rutube.ru/api/play/options/{VIDEO_ID}/"
+
+          try:
+              response = requests.get(API_URL)
+              data = response.json()
+          except Exception as e:
+              print("❌ Ошибка API:", e)
+              sys.exit(1)
+
+          if "livestream" in data and "m3u8" in data["livestream"]:
+              url = data["livestream"]["m3u8"]
+          else:
+              print("❌ Нет ключа ['livestream']['m3u8']")
+              print(json.dumps(data, indent=2, ensure_ascii=False))
+              sys.exit(1)
+
           with open("rutube.m3u", "w", encoding="utf-8") as f:
               f.write(f"#EXTM3U\n#EXTINF:-1,Rutube Live\n{url}\n")
           EOF
 
-      - name: Push to gh-pages
+      - name: Публикация в gh-pages
         run: |
-          git config --global user.name "github-actions"
-          git config --global user.email "github-actions@github.com"
+          mkdir public
+          mv rutube.m3u public/index.m3u
+
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+
           git fetch
           git switch --orphan gh-pages
           git rm -rf .
-          mv rutube.m3u index.m3u
+          mv public/index.m3u .
           git add index.m3u
-          git commit -m "Publish rutube.m3u"
+          git commit -m "Обновление rutube.m3u"
           git push -f origin gh-pages
