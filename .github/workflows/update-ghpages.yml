@@ -1,4 +1,4 @@
-name: 📡 Обновление m3u файлов
+name: 📡 Обновление m3u плейлистов Rutube
 
 on:
   schedule:
@@ -8,6 +8,7 @@ on:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: 📥 Клонирование репозитория
@@ -19,24 +20,46 @@ jobs:
           python-version: '3.11'
 
       - name: 🔧 Установка зависимостей
-        run: pip install requests
+        run: |
+          sudo apt-get update
+          pip install requests selenium webdriver-manager
 
       - name: 🛠️ Запуск генерации .m3u
-        run: python3 update_m3u.py
+        run: python3 generate_streams.py
+
+      - name: 📊 Проверка результатов
+        run: |
+          echo "Сгенерированные файлы:"
+          ls -la *.m3u
+          echo ""
+          echo "Пример содержимого:"
+          head -n 5 *.m3u || true
 
       - name: 🌐 Публикация в GitHub Pages
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
 
-          cp *.m3u /tmp/ || true
+          # Сохраняем сгенерированные файлы
+          mkdir -p /tmp/m3u_files
+          cp *.m3u /tmp/m3u_files/ || echo "Файлы не найдены"
 
+          # Создаем ветку gh-pages
           git fetch
           git switch --orphan gh-pages
-          rm -rf *
+          git reset --hard
 
-          cp /tmp/*.m3u ./
+          # Копируем файлы
+          cp /tmp/m3u_files/* ./
 
+          # Коммитим и пушим
           git add *.m3u
-          git commit -m "Автообновление всех m3u"
+          git commit -m "Автообновление m3u плейлистов $(date +'%Y-%m-%d %H:%M')"
           git push -f origin gh-pages
+
+      - name: 📢 Показать ссылки
+        run: |
+          echo "Ваши плейлисты доступны по адресам:"
+          for file in *.m3u; do
+            echo "https://$GITHUB_REPOSITORY_OWNER.github.io/${GITHUB_REPOSITORY#*/}/$file"
+          done
