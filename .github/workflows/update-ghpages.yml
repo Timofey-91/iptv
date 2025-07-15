@@ -1,9 +1,9 @@
-name: Publish direct Rutube stream
+name: Publish multiple Rutube streams
 
 on:
   schedule:
-    - cron: '0 9 * * 1'  # Автообновление каждую неделю (понедельник 9:00 UTC)
-  workflow_dispatch:     # Возможность ручного запуска
+    - cron: '0 9 * * 1'  # Раз в неделю (понедельник 09:00 UTC)
+  workflow_dispatch:     # Можно запускать вручную
 
 jobs:
   publish:
@@ -21,49 +21,47 @@ jobs:
       - name: 🔧 Установка requests
         run: pip install requests
 
-      - name: 🛠️ Получение m3u8 и создание index.m3u
+      - name: 🛠️ Получение потоков и генерация файлов
         run: |
           python3 <<EOF
           import requests
-          import sys
-          import json
 
-          VIDEO_ID = "09e51eefa939595a4ac67182c6fb3e4e"
-          API_URL = f"https://rutube.ru/api/play/options/{VIDEO_ID}/"
+          # ✅ Замените video_id, названия и имена файлов
+          streams = {
+              "09e51eefa939595a4ac67182c6fb3e4e": ("Кино и жизнь", "kanal1.m3u"),
+              "23c568b69e0eada33560850484223739": ("Кинолента 24", "kanal2.m3u"),
+              "4965b7b928c4a143d708ab424be01d37": ("Киножелезо", "kanal3.m3u"),
+              "5fa486bf465c8735fff9f41b372610cc": ("Среда", "kanal3.m3u"),
+          }
 
-          try:
-              response = requests.get(API_URL)
-              data = response.json()
-          except Exception as e:
-              print("❌ Ошибка при запросе:", e)
-              sys.exit(1)
+          for video_id, (title, filename) in streams.items():
+              url = f"https://rutube.ru/api/play/options/{video_id}/"
+              try:
+                  response = requests.get(url)
+                  data = response.json()
+                  stream_url = data["live_streams"]["hls"][0]["url"]
 
-          try:
-              stream_url = data["live_streams"]["hls"][0]["url"]
-          except (KeyError, IndexError) as e:
-              print("❌ Поток не найден:")
-              print(json.dumps(data, indent=2, ensure_ascii=False))
-              sys.exit(1)
+                  with open(filename, "w", encoding="utf-8") as f:
+                      f.write(stream_url + "\n")
 
-          with open("index.m3u", "w", encoding="utf-8") as f:
-              f.write(stream_url + "\n")
-
-          print("✅ Поток получен:")
-          print(stream_url)
+                  print(f"✅ {title}: {stream_url}")
+              except Exception as e:
+                  print(f"❌ Ошибка для {title}: {e}")
           EOF
 
-      - name: 🌐 Публикация в GitHub Pages (gh-pages)
+      - name: 🌐 Публикация в gh-pages
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
 
-          cp index.m3u /tmp/index.m3u
+          cp *.m3u /tmp/
 
           git fetch
           git switch --orphan gh-pages
           rm -rf *
-          cp /tmp/index.m3u ./index.m3u
 
-          git add index.m3u
-          git commit -m "Автообновление прямого потока"
+          cp /tmp/*.m3u ./
+
+          git add *.m3u
+          git commit -m "Обновление всех потоков"
           git push -f origin gh-pages
