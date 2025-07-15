@@ -2,7 +2,7 @@ name: 🚀 Обновление HLS-потоков
 
 on:
   schedule:
-    - cron: '0 */6 * * *'  # Каждые 6 часов
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 jobs:
@@ -20,26 +20,34 @@ jobs:
         run: pip install requests
 
       - name: Get HLS streams
-        run: python update_m3u.py
+        run: python get_streams.py
 
-      - name: Deploy to GitHub Pages
+      - name: Prepare gh-pages branch
         run: |
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
-          
-          # Создаем ветку gh-pages если её нет
           git fetch origin gh-pages || true
           if ! git checkout gh-pages 2>/dev/null; then
             git checkout --orphan gh-pages
-            git rm -rf .
+            git rm -rf . || true
+            echo "# HLS Streams" > README.md
+            git add README.md
+            git commit -m "Initialize gh-pages"
           fi
+
+      - name: Copy and commit files
+        run: |
+          # Копируем из корня репозитория
+          cp *.m3u8 ./ || echo "No .m3u8 files found"
           
-          # Копируем только .m3u8 файлы
-          cp ../*.m3u8 ./
-          
-          git add *.m3u8
-          git commit -m "Update HLS streams $(date +'%Y-%m-%d %H:%M')"
-          git push origin gh-pages
+          if [ -n "$(find . -name '*.m3u8' -print -quit)" ]; then
+            git add *.m3u8
+            git commit -m "Update HLS streams $(date +'%Y-%m-%d %H:%M')" || echo "No changes to commit"
+            git push origin gh-pages
+          else
+            echo "Error: No .m3u8 files were generated!"
+            exit 1
+          fi
 
       - name: Show links
         run: |
