@@ -27,7 +27,7 @@ for video_id, (title, filename) in streams.items():
             f.write("#EXT-X-VERSION:3\n")
             f.write("#EXT-X-TARGETDURATION:4\n")
             f.write("#EXT-X-MEDIA-SEQUENCE:8030\n")
-            f.write("#EXTINF:4.000000"\n")
+            f.write("#EXTINF:4.000000\n")
             f.write(f"{stream_url}\n")
 
         print(f"✅ {title}: {stream_url}")
