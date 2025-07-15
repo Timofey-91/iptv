@@ -1,27 +1,27 @@
 import requests
-import sys
-import json
 
-VIDEO_ID = "09e51eefa939595a4ac67182c6fb3e4e"
-API_URL = f"https://rutube.ru/api/play/options/{VIDEO_ID}/"
+# ✅ Укажи нужные каналы: video_id → (Название, Имя файла)
+streams = {
+    "3b7d1499da9396462bfd17282d758d30": ("Кино и жизнь", "kanal1.m3u"),
+    "23c568b69e0eada33560850484223739": ("Кинолента 24", "kanal2.m3u"),
+    "4965b7b928c4a143d708ab424be01d37": ("Киножелезо", "kanal3.m3u"),
+    "5fa486bf465c8735fff9f41b372610cc": ("Среда", "kanal4.m3u")
+}
 
-try:
-    response = requests.get(API_URL)
-    data = response.json()
-except Exception as e:
-    print("❌ Ошибка при запросе:", e)
-    sys.exit(1)
+for video_id, (title, filename) in streams.items():
+    url = f"https://rutube.ru/api/play/options/{video_id}/"
+    try:
+        response = requests.get(url)
+        data = response.json()
 
-# 🔍 Берём m3u8 из live_streams → hls → [0] → url
-try:
-    stream_url = data["live_streams"]["hls"][0]["url"]
-except (KeyError, IndexError) as e:
-    print("❌ Не удалось получить m3u8 ссылку:")
-    print(json.dumps(data, indent=2, ensure_ascii=False))
-    sys.exit(1)
+        # Попытка извлечь прямую ссылку на HLS-поток
+        stream_url = data["live_streams"]["hls"][0]["url"]
 
-# 📝 Создаём .m3u
-with open("rutube.m3u", "w", encoding="utf-8") as f:
-    f.write(f"#EXTM3U\n#EXTINF:-1,Rutube Live\n{stream_url}\n")
+        # Сохраняем ссылку в отдельный .m3u файл
+        with open(filename, "w", encoding="utf-8") as f:
+            f.write(stream_url + "\n")
 
-print("✅ Успешно создан rutube.m3u")
+        print(f"✅ Успешно: {title} → {stream_url}")
+
+    except Exception as e:
+        print(f"❌ Ошибка для {title}: {e}")
