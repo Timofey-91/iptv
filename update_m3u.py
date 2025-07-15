@@ -2,7 +2,7 @@ import requests
 import sys
 import json
 
-VIDEO_ID = "3b7d1499da9396462bfd17282d758d30"
+VIDEO_ID = "09e51eefa939595a4ac67182c6fb3e4e"
 API_URL = f"https://rutube.ru/api/play/options/{VIDEO_ID}/"
 
 try:
