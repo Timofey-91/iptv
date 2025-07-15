@@ -1,46 +1,47 @@
 import requests
-import base64
-import os
+import json
+import re
 
 CHANNELS = {
-    "09e51eefa939595a4ac67182c6fb3e4e": "Kino_i_zhizn.m3u8",
-    "23c568b69e0eada33560850484223739": "Kanal2.m3u8",
-    "4965b7b928c4a143d708ab424be01d37": "Kinozhelezo.m3u8",
-    "5fa486bf465c8735fff9f41b372610cc": "Sreda.m3u8"
+    "09e51eefa939595a4ac67182c6fb3e4e": "Кино и жизнь",
+    "23c568b69e0eada33560850484223739": "Kanal 2",
+    "4965b7b928c4a143d708ab424be01d37": "Киножелезо",
+    "5fa486bf465c8735fff9f41b372610cc": "Среда"
 }
 
-def get_stream_url(video_id):
+def extract_m3u8(video_id):
+    # Метод 1: Через API Rutube
     try:
-        # Try direct API first
         api_url = f"https://rutube.ru/api/play/options/{video_id}/"
         response = requests.get(api_url, timeout=10)
         data = response.json()
-        return data["live_streams"]["hls"][0]["url"]
+        return data["video_balancer"]["m3u8"]  # Прямая ссылка на HLS
     except:
-        # Fallback to embed page
+        pass
+
+    # Метод 2: Через embed-страницу
+    try:
         embed_url = f"https://rutube.ru/play/embed/{video_id}"
-        return embed_url
+        response = requests.get(embed_url, timeout=10)
+        match = re.search(r'"m3u8"\s*:\s*"([^"]+)"', response.text)
+        if match:
+            return match.group(1)
+    except:
+        pass
 
-def create_playlist(video_id, filename):
-    stream_url = get_stream_url(video_id)
-    
-    # Create basic M3U8 playlist
-    with open(filename, 'w') as f:
-        f.write("#EXTM3U\n")
-        f.write("#EXTINF:-1," + filename.replace(".m3u8", "") + "\n")
-        f.write(stream_url + "\n")
-    
-    print(f"Created {filename}")
+    return None
 
-if __name__ == "__main__":
-    # Clean old files
-    for f in os.listdir():
-        if f.endswith(".m3u8"):
-            os.remove(f)
-    
-    # Generate new playlists
-    for video_id, filename in CHANNELS.items():
-        try:
-            create_playlist(video_id, filename)
-        except Exception as e:
-            print(f"Error generating {filename}: {str(e)}")
+for video_id, title in CHANNELS.items():
+    try:
+        m3u8_url = extract_m3u8(video_id)
+        if m3u8_url:
+            with open(f"{title.replace(' ', '_')}.m3u8", "w") as f:
+                f.write(f"""#EXTM3U
+#EXTINF:-1 tvg-id="{video_id}",{title}
+{m3u8_url}
+""")
+            print(f"✅ {title}: {m3u8_url}")
+        else:
+            print(f"❌ {title}: Не удалось получить ссылку")
+    except Exception as e:
+        print(f"⚠️ Ошибка для {title}: {str(e)}")
