@@ -51,19 +51,19 @@ jobs:
           print("✅ Успешно создан rutube.m3u")
           print(stream_url)
           EOF
-
+      
       - name: 🌐 Публикация в GitHub Pages (gh-pages)
         run: |
-          mkdir -p public
-          mv rutube.m3u public/index.m3u
+         git config user.name "github-actions"
+         git config user.email "github-actions@github.com"
 
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
+         # Сохраняем файл перед удалением
+         cp rutube.m3u /tmp/index.m3u
+         git fetch
+         git switch --orphan gh-pages
+         git rm -rf .
 
-          git fetch
-          git switch --orphan gh-pages
-          git rm -rf .
-          mv public/index.m3u .
-          git add index.m3u
-          git commit -m "Обновление rutube.m3u"
-          git push -f origin gh-pages
+         mv /tmp/index.m3u ./index.m3u
+         git add index.m3u
+         git commit -m "Обновление rutube.m3u"
+         git push -f origin gh-pages
