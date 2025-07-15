@@ -2,8 +2,8 @@ name: Publish Rutube m3u to GitHub Pages
 
 on:
   schedule:
-    - cron: '0 9 * * 1'  # Автообновление каждый понедельник в 09:00 UTC
-  workflow_dispatch:     # Возможность запустить вручную из GitHub UI
+    - cron: '0 9 * * 1'  # Автообновление каждую неделю (понедельник, 9:00 UTC)
+  workflow_dispatch:     # Возможность ручного запуска через GitHub
 
 jobs:
   publish:
@@ -57,7 +57,7 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
 
-          # Сохраняем rutube.m3u во временную директорию
+          # Сохраняем файл во временную директорию
           cp rutube.m3u /tmp/index.m3u
 
           # Создаём новую пустую ветку gh-pages
@@ -65,9 +65,9 @@ jobs:
           git switch --orphan gh-pages
 
           # Удаляем все файлы, кроме .git
-          find . -not -path './.git/*' -not -name '.git' -exec rm -rf {} +
+          find * .* -not -path '.git' -not -path './.git/*' -exec rm -rf -- {} + || true
 
-          # Копируем обратно rutube.m3u как index.m3u
+          # Копируем файл обратно
           mv /tmp/index.m3u ./index.m3u
 
           git add index.m3u
