@@ -25,7 +25,7 @@ jobs:
           pip install requests selenium webdriver-manager
 
       - name: 🛠️ Запуск генерации .m3u
-        run: python3 generate_streams.py
+        run: python3 update_m3u.py
 
       - name: 📊 Проверка результатов
         run: |
