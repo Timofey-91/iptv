@@ -35,26 +35,20 @@ jobs:
           echo "Пример содержимого:"
           head -n 5 *.m3u || true
 
-            - name: 🌐 Публикация в GitHub Pages
-              run: |
+      - name: 🌐 Публикация в GitHub Pages
+        run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           
-          # Создаем временную папку
           mkdir -p /tmp/m3u_files
-          
-          # Копируем только .m3u файлы
           find . -name "*.m3u" -exec cp {} /tmp/m3u_files/ \;
           
-          # Переключаемся на ветку gh-pages
           git fetch
           git switch --orphan gh-pages
           git reset --hard
           
-          # Копируем файлы в корень
           cp /tmp/m3u_files/* ./ 2>/dev/null || echo "Нет файлов для копирования"
           
-          # Коммитим только если есть изменения
           if [ -n "$(git status --porcelain)" ]; then
             git add .
             git commit -m "Автообновление m3u $(date +'%Y-%m-%d')"
@@ -63,9 +57,10 @@ jobs:
             echo "Нет изменений для коммита"
           fi
 
-      - name: 📢 Показать ссылки
+      - name: 🔗 Показать рабочие ссылки
         run: |
-          echo "Ваши плейлисты доступны по адресам:"
-          for file in *.m3u; do
-            echo "https://$GITHUB_REPOSITORY_OWNER.github.io/${GITHUB_REPOSITORY#*/}/$file"
+          echo "Ссылки для VLC/IPTV плееров:"
+          for file in /tmp/m3u_files/*.m3u; do
+            filename=$(basename "$file")
+            echo "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/$filename"
           done
