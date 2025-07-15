@@ -41,10 +41,10 @@ jobs:
           print("📦 Ответ от API:")
           print(json.dumps(data, indent=2, ensure_ascii=False))
 
-          if "livestream" in data and "m3u8" in data["livestream"]:
-              stream_url = data["livestream"]["m3u8"]
+          if "livestream" in data and "m3u8" in data["live_streams"]:
+              stream_url = data["live_streams"]["m3u8"]
           else:
-              print("❌ Ключ ['livestream']['m3u8'] не найден.")
+              print("❌ Ключ ['live_streams']['m3u8'] не найден.")
               sys.exit(1)
 
           with open("rutube.m3u", "w", encoding="utf-8") as f:
