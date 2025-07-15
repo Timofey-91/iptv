@@ -11,7 +11,10 @@ streams = {
 for video_id, (title, filename) in streams.items():
     url = f"https://rutube.ru/api/play/options/{video_id}/"
     try:
-        response = requests.get(url)
+        headers = {
+            "User-Agent": "Mozilla/5.0"
+        }
+        response = requests.get(url, headers=headers)
         data = response.json()
 
         # Попытка извлечь прямую ссылку на HLS-поток
