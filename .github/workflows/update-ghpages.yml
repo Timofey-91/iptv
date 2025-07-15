@@ -1,15 +1,13 @@
-name: 🚀 IPTV Playlist Updater
+name: 🚀 Обновление HLS-потоков
 
 on:
   schedule:
-    - cron: '0 9 * * 1'  # Weekly at 09:00 UTC Monday
+    - cron: '0 */6 * * *'  # Каждые 6 часов
   workflow_dispatch:
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-
     steps:
       - uses: actions/checkout@v4
 
@@ -21,47 +19,31 @@ jobs:
       - name: Install dependencies
         run: pip install requests
 
-      - name: Generate playlists
-        run: python3 update_m3u.py
-
-      - name: Verify playlists
-        run: |
-          echo "Generated files:"
-          ls -la *.m3u8
-          echo "File contents:"
-          head -n 3 *.m3u8 || true
+      - name: Get HLS streams
+        run: python update_m3u.py
 
       - name: Deploy to GitHub Pages
         run: |
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
           
-          # Create temp dir
-          mkdir -p /tmp/playlists
-          cp *.m3u8 /tmp/playlists/
-          
-          # Switch to gh-pages branch
+          # Создаем ветку gh-pages если её нет
           git fetch origin gh-pages || true
           if ! git checkout gh-pages 2>/dev/null; then
             git checkout --orphan gh-pages
             git rm -rf .
           fi
           
-          # Copy files
-          cp /tmp/playlists/*.m3u8 ./
+          # Копируем только .m3u8 файлы
+          cp ../*.m3u8 ./
           
-          # Commit changes
           git add *.m3u8
-          if [ -n "$(git status --porcelain)" ]; then
-            git commit -m "Update playlists $(date +'%Y-%m-%d %H:%M')"
-            git push origin gh-pages
-          else
-            echo "No changes to commit"
-          fi
+          git commit -m "Update HLS streams $(date +'%Y-%m-%d %H:%M')"
+          git push origin gh-pages
 
-      - name: Show direct links
+      - name: Show links
         run: |
-          echo "🎯 Direct playlist links for VLC:"
+          echo "🔗 Прямые ссылки на HLS-потоки:"
           for file in *.m3u8; do
             echo "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/$file"
           done
