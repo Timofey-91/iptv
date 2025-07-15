@@ -40,15 +40,19 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
 
+          # Сохраняем сгенерированные файлы
           mkdir -p /tmp/m3u_files
           cp *.m3u /tmp/m3u_files/ || echo "Файлы не найдены"
 
+          # Создаем ветку gh-pages
           git fetch
           git switch --orphan gh-pages
           git reset --hard
 
+          # Копируем файлы
           cp /tmp/m3u_files/* ./
 
+          # Коммитим и пушим
           git add *.m3u
           git commit -m "Автообновление m3u плейлистов $(date +'%Y-%m-%d %H:%M')"
           git push -f origin gh-pages
