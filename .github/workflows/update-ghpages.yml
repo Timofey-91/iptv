@@ -1,8 +1,8 @@
-name: 📡 Обновление m3u плейлистов Rutube
+name: 🚀 IPTV Playlist Updater
 
 on:
   schedule:
-    - cron: '0 9 * * 1'  # Раз в неделю по понедельникам 09:00 UTC
+    - cron: '0 9 * * 1'  # Weekly at 09:00 UTC Monday
   workflow_dispatch:
 
 jobs:
@@ -11,56 +11,57 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      - name: 📥 Клонирование репозитория
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: 🐍 Установка Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: 🔧 Установка зависимостей
-        run: |
-          sudo apt-get update
-          pip install requests selenium webdriver-manager
+      - name: Install dependencies
+        run: pip install requests
 
-      - name: 🛠️ Запуск генерации .m3u
+      - name: Generate playlists
         run: python3 update_m3u.py
 
-      - name: 📊 Проверка результатов
+      - name: Verify playlists
         run: |
-          echo "Сгенерированные файлы:"
-          ls -la *.m3u
-          echo ""
-          echo "Пример содержимого:"
-          head -n 5 *.m3u || true
+          echo "Generated files:"
+          ls -la *.m3u8
+          echo "File contents:"
+          head -n 3 *.m3u8 || true
 
-      - name: 🌐 Публикация в GitHub Pages
+      - name: Deploy to GitHub Pages
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
           
-          mkdir -p /tmp/m3u_files
-          find . -name "*.m3u" -exec cp {} /tmp/m3u_files/ \;
+          # Create temp dir
+          mkdir -p /tmp/playlists
+          cp *.m3u8 /tmp/playlists/
           
-          git fetch
-          git switch --orphan gh-pages
-          git reset --hard
+          # Switch to gh-pages branch
+          git fetch origin gh-pages || true
+          if ! git checkout gh-pages 2>/dev/null; then
+            git checkout --orphan gh-pages
+            git rm -rf .
+          fi
           
-          cp /tmp/m3u_files/* ./ 2>/dev/null || echo "Нет файлов для копирования"
+          # Copy files
+          cp /tmp/playlists/*.m3u8 ./
           
+          # Commit changes
+          git add *.m3u8
           if [ -n "$(git status --porcelain)" ]; then
-            git add .
-            git commit -m "Автообновление m3u $(date +'%Y-%m-%d')"
-            git push -f origin gh-pages
+            git commit -m "Update playlists $(date +'%Y-%m-%d %H:%M')"
+            git push origin gh-pages
           else
-            echo "Нет изменений для коммита"
+            echo "No changes to commit"
           fi
 
-      - name: 🔗 Показать рабочие ссылки
+      - name: Show direct links
         run: |
-          echo "Ссылки для VLC/IPTV плееров:"
-          for file in /tmp/m3u_files/*.m3u; do
-            filename=$(basename "$file")
-            echo "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/$filename"
+          echo "🎯 Direct playlist links for VLC:"
+          for file in *.m3u8; do
+            echo "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/$file"
           done
