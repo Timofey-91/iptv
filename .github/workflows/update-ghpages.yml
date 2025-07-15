@@ -54,22 +54,22 @@ jobs:
 
       - name: 🌐 Публикация в GitHub Pages (gh-pages)
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
+         git config user.name "github-actions"
+         git config user.email "github-actions@github.com"
 
-          # Сохраняем файл во временную директорию
-          cp rutube.m3u /tmp/index.m3u
+         # Сохраняем .m3u временно
+         cp rutube.m3u /tmp/index.m3u
 
-          # Создаём новую пустую ветку gh-pages
-          git fetch
-          git switch --orphan gh-pages
+         # Создаём новую пустую ветку gh-pages
+         git fetch
+         git switch --orphan gh-pages
 
-          # Удаляем все файлы, кроме .git
-          find * .* -not -path '.git' -not -path './.git/*' -exec rm -rf -- {} + || true
+         # Удаляем все файлы безопасно (в новой папке)
+         rm -rf *
 
-          # Копируем файл обратно
-          mv /tmp/index.m3u ./index.m3u
+         # Копируем файл обратно
+         cp /tmp/index.m3u ./index.m3u
 
-          git add index.m3u
-          git commit -m "Автообновление rutube.m3u"
-          git push -f origin gh-pages
+         git add index.m3u
+         git commit -m "Автообновление rutube.m3u"
+         git push -f origin gh-pages
