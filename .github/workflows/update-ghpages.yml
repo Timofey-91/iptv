@@ -2,26 +2,26 @@ name: Publish Rutube m3u to GitHub Pages
 
 on:
   schedule:
-    - cron: '0 9 * * 1'  # каждую неделю, понедельник 9:00 UTC
-  workflow_dispatch:     # запуск вручную
+    - cron: '0 9 * * 1'  # Каждую неделю (понедельник, 9:00 UTC)
+  workflow_dispatch:     # Возможность ручного запуска из GitHub
 
 jobs:
   publish:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Клонирование репозитория
+      - name: 📥 Клонирование репозитория
         uses: actions/checkout@v4
 
-      - name: Установка Python
+      - name: 🐍 Установка Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Установка requests
+      - name: 🔧 Установка requests
         run: pip install requests
 
-      - name: Создание rutube.m3u
+      - name: 🛠️ Получение m3u8 и создание rutube.m3u
         run: |
           python3 <<EOF
           import requests
@@ -35,23 +35,26 @@ jobs:
               response = requests.get(API_URL)
               data = response.json()
           except Exception as e:
-              print("❌ Ошибка API:", e)
+              print("❌ Ошибка при запросе:", e)
               sys.exit(1)
 
-          if "livestream" in data and "m3u8" in data["live_streams"]:
-              url = data["live_streams"]["m3u8"]
-          else:
-              print("❌ Нет ключа ['live_streams']['m3u8']")
+          try:
+              stream_url = data["live_streams"]["hls"][0]["url"]
+          except (KeyError, IndexError) as e:
+              print("❌ Не удалось получить m3u8 из live_streams:")
               print(json.dumps(data, indent=2, ensure_ascii=False))
               sys.exit(1)
 
           with open("rutube.m3u", "w", encoding="utf-8") as f:
-              f.write(f"#EXTM3U\n#EXTINF:-1,Rutube Live\n{url}\n")
+              f.write(f"#EXTM3U\n#EXTINF:-1,Rutube Live\n{stream_url}\n")
+
+          print("✅ Успешно создан rutube.m3u")
+          print(stream_url)
           EOF
 
-      - name: Публикация в gh-pages
+      - name: 🌐 Публикация в GitHub Pages (gh-pages)
         run: |
-          mkdir public
+          mkdir -p public
           mv rutube.m3u public/index.m3u
 
           git config user.name "github-actions"
