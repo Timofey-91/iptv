@@ -26,7 +26,7 @@ for video_id, (title, filename) in streams.items():
         with open(filename, "w", encoding="utf-8") as f:
             f.write("#EXTM3U\n")
             f.write("#EXT-X-VERSION:3\n")
-            f.write("#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=800000\n")
+            f.write("#EXT-X-STREAM-INF:RESOLUTION=1280x720,CODECS="avc1.64001f,mp4a.40.2",BANDWIDTH=4000000\n")
             f.write(f"{stream_url}\n")
 
         print(f"✅ {title}: {stream_url}")
