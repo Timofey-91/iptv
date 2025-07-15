@@ -1,6 +1,7 @@
 import requests
 import urllib.parse
 
+# Словарь со всеми каналами
 streams = {
     "09e51eefa939595a4ac67182c6fb3e4e": ("Кино и жизнь", "kanal1.m3u"),
     "23c568b69e0eada33560850484223739": ("Kanal 2", "kanal2.m3u"),
@@ -19,15 +20,13 @@ for video_id, (title, filename) in streams.items():
         data = response.json()
         stream_url = data["live_streams"]["hls"][0]["url"]
 
-        # Проксируем
+        # Проксируем через iptv-proxy
         encoded_url = urllib.parse.quote_plus(stream_url)
         proxy_url = f"https://iptv-proxy.fly.dev/stream/{encoded_url}"
 
+        # Пишем ТОЛЬКО ссылку без заголовков
         with open(filename, "w", encoding="utf-8") as f:
-            f.write("#EXTM3U\n")
-            f.write("#EXT-X-VERSION:3\n")
-            f.write(f"#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=800000\n")
-            f.write(f"{proxy_url}\n")
+            f.write(proxy_url + "\n")
 
         print(f"✅ {title}: {proxy_url}")
     except Exception as e:
