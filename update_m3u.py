@@ -9,7 +9,10 @@ data = response.json()
 try:
     m3u8_url = data["video_balancer"]["m3u8"]
 except KeyError:
-    raise Exception("Не удалось получить ссылку m3u8")
+    print("❌ Ошибка: не удалось найти ключ ['video_balancer']['m3u8']")
+    print("➡️ Ответ от Rutube API:")
+    print(data)
+    exit(1)
 
 m3u_content = f"""#EXTM3U
 #EXTINF:-1,Rutube Stream
