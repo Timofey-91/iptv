@@ -20,7 +20,7 @@ jobs:
         run: pip install requests
 
       - name: Get HLS streams
-        run: python get_streams.py
+        run: python update_m3u.py
 
       - name: Prepare gh-pages branch
         run: |
