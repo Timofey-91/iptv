@@ -8,9 +8,9 @@ data = response.json()
 
 try:
     # Получаем прямую ссылку на m3u8 из livestream (не из video_balancer)
-    stream_url = data["livestream"]["m3u8"]
+    stream_url = data["live_streams"]["m3u8"]
 except KeyError:
-    print("❌ Ключ ['livestream']['m3u8'] не найден")
+    print("❌ Ключ ['live_streams']['m3u8'] не найден")
     print(data)
     exit(1)
 
