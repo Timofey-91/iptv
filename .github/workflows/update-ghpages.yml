@@ -1,9 +1,9 @@
-name: Publish Rutube m3u to GitHub Pages
+name: Publish direct Rutube stream
 
 on:
   schedule:
-    - cron: '0 9 * * 1'  # Автообновление каждую неделю (понедельник, 9:00 UTC)
-  workflow_dispatch:     # Возможность ручного запуска через GitHub
+    - cron: '0 9 * * 1'  # Автообновление каждую неделю (понедельник 9:00 UTC)
+  workflow_dispatch:     # Возможность ручного запуска
 
 jobs:
   publish:
@@ -18,10 +18,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: 🔧 Установка библиотеки requests
+      - name: 🔧 Установка requests
         run: pip install requests
 
-      - name: 🛠️ Получение m3u8 и создание rutube.m3u
+      - name: 🛠️ Получение m3u8 и создание index.m3u
         run: |
           python3 <<EOF
           import requests
@@ -41,35 +41,29 @@ jobs:
           try:
               stream_url = data["live_streams"]["hls"][0]["url"]
           except (KeyError, IndexError) as e:
-              print("❌ Не удалось получить m3u8 из live_streams:")
+              print("❌ Поток не найден:")
               print(json.dumps(data, indent=2, ensure_ascii=False))
               sys.exit(1)
 
-          with open("rutube.m3u", "w", encoding="utf-8") as f:
-              f.write(f"#EXTM3U\n#EXTINF:-1,Rutube Live\n{stream_url}\n")
+          with open("index.m3u", "w", encoding="utf-8") as f:
+              f.write(stream_url + "\n")
 
-          print("✅ Успешно создан rutube.m3u")
+          print("✅ Поток получен:")
           print(stream_url)
           EOF
 
       - name: 🌐 Публикация в GitHub Pages (gh-pages)
         run: |
-         git config user.name "github-actions"
-         git config user.email "github-actions@github.com"
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
 
-         # Сохраняем .m3u временно
-         cp rutube.m3u /tmp/index.m3u
+          cp index.m3u /tmp/index.m3u
 
-         # Создаём новую пустую ветку gh-pages
-         git fetch
-         git switch --orphan gh-pages
+          git fetch
+          git switch --orphan gh-pages
+          rm -rf *
+          cp /tmp/index.m3u ./index.m3u
 
-         # Удаляем все файлы безопасно (в новой папке)
-         rm -rf *
-
-         # Копируем файл обратно
-         cp /tmp/index.m3u ./index.m3u
-
-         git add index.m3u
-         git commit -m "Автообновление rutube.m3u"
-         git push -f origin gh-pages
+          git add index.m3u
+          git commit -m "Автообновление прямого потока"
+          git push -f origin gh-pages
