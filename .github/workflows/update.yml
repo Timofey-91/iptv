@@ -2,32 +2,62 @@ name: Update Rutube Stream
 
 on:
   schedule:
-    - cron: '0 9 * * 1'  # Понедельник в 9:00 UTC (можно поменять)
-  workflow_dispatch:
+    - cron: '0 9 * * 1'  # запуск каждую неделю, понедельник в 09:00 UTC
+  workflow_dispatch:      # ручной запуск из интерфейса
 
 jobs:
-  update-m3u:
+  update:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repo
+      - name: Checkout репозитория
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Установка Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
+      - name: Установка зависимостей
         run: pip install requests
 
-      - name: Run update script
-        run: python update_m3u.py
-
-      - name: Commit and push changes
+      - name: Получение m3u8 и создание rutube.m3u
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
+          python3 <<EOF
+          import requests
+          import sys
+          import json
+
+          VIDEO_ID = "3b7d1499da9396462bfd17282d758d30"
+          API_URL = f"https://rutube.ru/api/play/options/{VIDEO_ID}/"
+
+          try:
+              response = requests.get(API_URL)
+              data = response.json()
+          except Exception as e:
+              print("❌ Ошибка запроса к API:", e)
+              sys.exit(1)
+
+          print("📦 Ответ от API:")
+          print(json.dumps(data, indent=2, ensure_ascii=False))
+
+          if "livestream" in data and "m3u8" in data["livestream"]:
+              stream_url = data["livestream"]["m3u8"]
+          else:
+              print("❌ Ключ ['livestream']['m3u8'] не найден.")
+              sys.exit(1)
+
+          with open("rutube.m3u", "w", encoding="utf-8") as f:
+              f.write(f"#EXTM3U\n#EXTINF:-1,Rutube Live\n{stream_url}\n")
+
+          print("✅ rutube.m3u создан с ссылкой:")
+          print(stream_url)
+          EOF
+
+      - name: Коммит и пуш изменений
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@github.com"
           git add rutube.m3u
-          git commit -m "Auto update Rutube stream" || echo "No changes"
+          git commit -m "Автообновление rutube.m3u" || echo "Нет изменений"
           git push
