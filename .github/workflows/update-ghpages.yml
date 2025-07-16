@@ -36,5 +36,5 @@ jobs:
 
           git switch gh-pages
           git add iptv.m3u8
-          git commit -m "Автообновление iptv.m3u8"
+          git commit --allow-empty -m "Автообновление iptv.m3u8"
           git push origin gh-pages
