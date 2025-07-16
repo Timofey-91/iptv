@@ -1,4 +1,5 @@
-#EXTM3U url-tvg="http://epg.one/epg2.xml.gz,http://only4.tv/epg/epg.xml,https://gabbarit.page.link/epg,https://iptvx.one/EPG, http://epg.it999.ru/epg.xml.gz"
+#EXTM3U
+url-tvg="http://epg.one/epg2.xml.gz,http://only4.tv/epg/epg.xml,https://gabbarit.page.link/epg,https://iptvx.one/EPG, http://epg.it999.ru/epg.xml.gz"
 
 
 #EXTINF:0 ,Первый канал +2
