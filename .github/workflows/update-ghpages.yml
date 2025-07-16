@@ -36,7 +36,6 @@ jobs:
           git config user.email "github-actions@github.com"
 
           git checkout gh-pages
-          mv iptv.m3u8 ./iptv.m3u8
 
           git add iptv.m3u8
           git commit -m "Обновлён плейлист iptv.m3u8"
