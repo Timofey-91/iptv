@@ -98,33 +98,30 @@ http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mirtv3_2500/playlist.m3u8
 
 #EXTINF:0,СТС +2
 #EXTGRP:Общее
-#EXTGRP:Общее
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
 http://94.230.129.31:8080/CTC/mono.m3u8
 
 #EXTINF:0,СТС +4
-#EXTGRP:Общее
 #EXTGRP:Общее
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
 http://45.139.184.148:6878/ace/manifest.m3u8?id=b8f8de5fe8ba5862114e22c8dd84a0c8ef1d1a96
 
 #EXTINF:0,СТС HD
 #EXTGRP:Общее
-#EXTGRP:Общее
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
 http://158.160.149.81:8080/5340/playlist.m3u8
 
 #EXTINF:0,Кино и жизнь
+#EXTGRP:Общее
 https://bl.rutube.ru/livestream/09e51eefa939595a4ac67182c6fb3e4e/index.m3u8?s=diPv8keo4JIYElkspzRxhA&e=1752756250&scheme=https
-https://raw.githubusercontent.com/Timofey-91/iptv/gh-pages/Kino_i_zhizn.m3u8
 
 #EXTINF:0,Киножелезо
+#EXTGRP:Общее
 https://bl.rutube.ru/livestream/4965b7b928c4a143d708ab424be01d37/index.m3u8?s=3IiweNpfPZxm-m307xK6EQ&e=1752756251&scheme=https
-https://raw.githubusercontent.com/Timofey-91/iptv/gh-pages/Kinozhelezo.m3u8
 
 #EXTINF:0,Среда
+#EXTGRP:Общее
 https://bl.rutube.ru/livestream/5fa486bf465c8735fff9f41b372610cc/index.m3u8?s=EDjYW1wwQAayIqv-r0ZL7g&e=1752756252&scheme=https
-https://raw.githubusercontent.com/Timofey-91/iptv/gh-pages/Sreda.m3u8
 
 #EXTINF:0 tvg-id="rentv-pl2", Рен ТВ +2
 #EXTGRP:Общее
