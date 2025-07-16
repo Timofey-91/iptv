@@ -1,20 +1,19 @@
-name: Обновление iptv.m3u8
+name: Update IPTV playlist
 
 on:
   schedule:
-    - cron: '0 9 * * 1'  # каждую неделю в понедельник 09:00 UTC
-  workflow_dispatch:
+    - cron: '0 9 * * 1'  # Обновлять раз в неделю
+  workflow_dispatch:     # Ручной запуск
 
 jobs:
-  update:
+  update-playlist:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 📥 Клонируем gh-pages
+      - name: 📥 Клонируем ветку gh-pages
         uses: actions/checkout@v4
         with:
-         ref: gh-pages
-
+          ref: gh-pages
 
       - name: 🐍 Установка Python
         uses: actions/setup-python@v5
@@ -24,14 +23,13 @@ jobs:
       - name: 🔧 Установка зависимостей
         run: pip install requests
 
-      - name: 🔄 Обновление iptv.m3u8
+      - name: 🛠 Обновление файла iptv.m3u8
         run: python3 update_m3u.py
 
-      - name: ✅ Публикация
+      - name: ✅ Коммит и публикация
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-
           git add iptv.m3u8
-          git commit -m "Автообновление ссылок"
+          git commit -m "Автоматическое обновление iptv.m3u8"
           git push
