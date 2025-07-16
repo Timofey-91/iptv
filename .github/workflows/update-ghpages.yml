@@ -1,35 +1,43 @@
-name: Update IPTV playlist
+name: 🛰️ Обновление общего плейлиста
 
 on:
   schedule:
-    - cron: '0 9 * * 1'  # Обновлять раз в неделю
-  workflow_dispatch:     # Ручной запуск
+    - cron: '0 9 * * 1'  # Раз в неделю
+  workflow_dispatch:
 
 jobs:
-  update-playlist:
+  update:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 📥 Клонируем ветку gh-pages
+      - name: 📥 Клонируем репозиторий (ветка main)
         uses: actions/checkout@v4
         with:
-          ref: gh-pages
+          ref: main
 
-      - name: 🐍 Установка Python
+      - name: 📥 Получаем iptv.m3u8 из gh-pages
+        run: |
+          git fetch origin gh-pages
+          git checkout origin/gh-pages -- iptv.m3u8
+
+      - name: 🐍 Установка Python и зависимостей
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: 🔧 Установка зависимостей
-        run: pip install requests
+      - run: pip install requests
 
-      - name: 🛠 Обновление файла iptv.m3u8
+      - name: ⚙️ Запуск скрипта обновления
         run: python3 update_m3u.py
 
-      - name: ✅ Коммит и публикация
+      - name: 🚀 Публикация в gh-pages
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
+
+          git checkout gh-pages
+          mv iptv.m3u8 ./iptv.m3u8
+
           git add iptv.m3u8
-          git commit -m "Автоматическое обновление iptv.m3u8"
-          git push
+          git commit -m "Обновлён плейлист iptv.m3u8"
+          git push origin gh-pages
