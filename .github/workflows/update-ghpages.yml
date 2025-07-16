@@ -10,8 +10,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 📥 Клонирование репозитория
+      - name: 📥 Клонируем gh-pages
         uses: actions/checkout@v4
+        with:
+         ref: gh-pages
+
 
       - name: 🐍 Установка Python
         uses: actions/setup-python@v5
