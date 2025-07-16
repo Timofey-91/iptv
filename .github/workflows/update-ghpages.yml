@@ -1,8 +1,8 @@
-name: Обновление iptv.m3u8
+name: Обновление плейлиста
 
 on:
   schedule:
-    - cron: '0 6 * * 1'
+    - cron: '0 9 * * 1'  # Понедельник в 9:00 UTC
   workflow_dispatch:
 
 jobs:
@@ -12,8 +12,6 @@ jobs:
     steps:
       - name: 📥 Клонирование репозитория
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0  # нужно для работы с ветками
 
       - name: 🐍 Установка Python
         uses: actions/setup-python@v5
@@ -23,27 +21,16 @@ jobs:
       - name: 🔧 Установка зависимостей
         run: pip install requests
 
-      - name: 📦 Получение iptv.m3u8 из gh-pages
-        run: |
-          git fetch origin gh-pages
-          git checkout origin/gh-pages -- iptv.m3u8
-
-      - name: 🧠 Обновление ссылок в iptv.m3u8
+      - name: 🔁 Обновление ссылок
         run: python3 update_m3u.py
 
-      - name: 🚀 Публикация обратно в gh-pages
+      - name: 🌐 Публикация в gh-pages
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-
-          cp iptv.m3u8 /tmp/
-
-          git fetch
-          git switch --orphan gh-pages
-          rm -rf *
-
-          cp /tmp/iptv.m3u8 ./iptv.m3u8
-
+          git fetch origin gh-pages
+          git switch gh-pages
+          cp iptv.m3u8 ./iptv.m3u8
           git add iptv.m3u8
-          git commit -m "♻️ Автообновление iptv.m3u8"
-          git push -f origin gh-pages
+          git commit -m "Обновление ссылок в iptv.m3u8" || echo "Нет изменений"
+          git push origin gh-pages
