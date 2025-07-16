@@ -11,12 +11,12 @@ headers = {
     "User-Agent": "Mozilla/5.0"
 }
 
-output = ["#EXTM3U"]
+output = ["#EXTGRP"]
 
 for video_id, name in channels.items():
     url = f"https://rutube.ru/api/play/options/{video_id}/"
     try:
-        response = requests.get(url, headers=headers, timeout=10)
+        response = requests.get(url, headers=headers, timeout=30)
         data = response.json()
         stream_url = data["live_streams"]["hls"][0]["url"]
 
