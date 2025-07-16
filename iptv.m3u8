@@ -1,0 +1,681 @@
+#EXTM3U url-tvg="http://epg.one/epg2.xml.gz,http://only4.tv/epg/epg.xml,https://gabbarit.page.link/epg,https://iptvx.one/EPG, http://epg.it999.ru/epg.xml.gz"
+
+
+#EXTINF:0 ,Первый канал +2
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=2e3efccd1da7013fc42590216ebae669ac8585a7&pid=1534
+
+#EXTINF:0 tvg-rec="pervy-pl4",Первый канал HD +4
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://edge3.1internet.tv/dash-live3/streams/1tv-orbit-plus-4/1tv-orbit-plus-4.mpd
+
+#EXTINF:-1 tvg-rec="pervy",Первый канал HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://edge3.1internet.tv/dash-live3/streams/1tv-dvr/1tvdash.mpd
+
+#EXTINF:0  tvg-id="rossia1-pl2",Россия 1 +2
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/orenburg/russia1-hd/1080p.m3u8
+
+#EXTINF:0 tvg-id="rossia1-pl4",Россия 1 +4
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/novosibirsk/russia1-hd/1080p.m3u8
+
+#EXTINF:0 tvg-id="rossia1-pl7",Россия 1 HD (+7)
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/habarovsk/russia1-hd/720p.m3u8
+
+#EXTINF:-1 tvg-rec="rossia1",Россия 1 HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-referrer=https://player.smotrim.ru/iframe/live/uid/ff741527-299e-44e7-9878-85738d320763/showZoomBtn/false/isPlay/true/mute/true/sid/smotrim_r1/sdk/2
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/0/russia1-hd/index.m3u8
+
+#EXTINF:-1 group-title="Общее" tvg-id="bobior", Бобëр
+#EXTVLCOPT:http-referrer=https://bober.ru/live
+https://pkvc-hls3.cdnvideo.ru/Bober/smil:Bober.smil/chunklist_b5128000_slru.m3u8
+
+#EXTINF:-1 tvg-id="russky-roman",Русский роман
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://cdn.admuspeh.my/8010/video.m3u8?token=U6ZF52zaPkAxVCG6
+
+#EXTINF:0 tvg-rec="tvcentr",ТВ Центр HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://tvc-hls.cdnvideo.ru/tvc-res/smil:vd9221_2.smil/12ed865707c77a12eeecfa3177775684--tvc-res--vd9221_720p_2--tracks-v1a1--playlist.m3u8
+
+#EXTINF:-1,ТВ Центр +2
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/116/playlist.m3u8
+
+#EXTINF:-1,ТВ Центр +4
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/112/playlist.m3u8
+
+#EXTINF:-1,ТВ Центр +7
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36
+http://45.139.184.148:6878/ace/manifest.m3u8?id=ffc557e0135b32a97e801148b0152799e8680142
+
+#EXTINF:-1 tvg-id="NTV.ru@Plus2",НТВ +2
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://cdn.ntv.ru/ntv2/index.mpd
+
+#EXTINF:-1 tvg-id="NTV.ru@Plus4",НТВ +4
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://cdn.ntv.ru/ntv4/index.mpd
+
+#EXTINF:-1 tvg-id="NTV.ru@Plus7",НТВ +7
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://cdn.ntv.ru/ntv7/index.mpd
+
+#EXTINF:0 group-title="Общее" tvg-rec="ntv",НТВ HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://cdn.ntv.ru/ntv-msk_hd/tracks-v1a1/playlist.m3u8
+
+#EXTINF:0 group-title="Общее" tvg-id="ntv-xit", НТВ-Хит
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://cdn.ntv.ru/th_hit/index.mpd
+
+#EXTINF:-1 group-title="Общее" tvg-id="mir",Мир HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mirtv_2500/playlist.m3u8
+
+#EXTINF:-1 group-title="Общее" tvg-id="mir-pl4",Мир (+4)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mirtv3_2500/playlist.m3u8
+
+#EXTINF:0,СТС +2
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://94.230.129.31:8080/CTC/mono.m3u8
+
+#EXTINF:0,СТС +4
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/manifest.m3u8?id=b8f8de5fe8ba5862114e22c8dd84a0c8ef1d1a96
+
+#EXTINF:0,СТС HD
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/5340/playlist.m3u8
+
+#EXTINF:0,Кино и жизнь
+https://bl.rutube.ru/livestream/09e51eefa939595a4ac67182c6fb3e4e/index.m3u8?s=diPv8keo4JIYElkspzRxhA&e=1752756250&scheme=https
+https://raw.githubusercontent.com/Timofey-91/iptv/gh-pages/Kino_i_zhizn.m3u8
+
+#EXTINF:0,Киножелезо
+https://bl.rutube.ru/livestream/4965b7b928c4a143d708ab424be01d37/index.m3u8?s=3IiweNpfPZxm-m307xK6EQ&e=1752756251&scheme=https
+https://raw.githubusercontent.com/Timofey-91/iptv/gh-pages/Kinozhelezo.m3u8
+
+#EXTINF:0,Среда
+https://bl.rutube.ru/livestream/5fa486bf465c8735fff9f41b372610cc/index.m3u8?s=EDjYW1wwQAayIqv-r0ZL7g&e=1752756252&scheme=https
+https://raw.githubusercontent.com/Timofey-91/iptv/gh-pages/Sreda.m3u8
+
+#EXTINF:0 tvg-id="rentv-pl2", Рен ТВ +2
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/1101/playlist.m3u8
+
+#EXTINF:0 tvg-id="rentv-pl4",Рен ТВ +4
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36
+http://45.139.184.148:6878/ace/manifest.m3u8?infohash=0bbe51a8a3803c74a7f60b3b8a256d06007c7817
+
+#EXTINF:-1  group-title="Общее" tvg-id="rentv,Рен ТВ HD
+http://178.217.72.66:8080/REN_TV/video.m3u8
+
+#EXTINF:0 tvg-rec="0" tvg-id="mosfilm",Мосфильм. Золотая коллекция
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/6839/playlist.m3u8
+
+#EXTINF:0 tvg-id="domkino",Дом Кино
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=4403739564a9b19055786e9844ea48147b3f930b
+
+#EXTINF:0 tvg-id="domkino-premium",Дом Кино Премиум HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/187/tracks-v1a1/playlist.m3u8
+
+#EXTINF:0  tvg-id="kino-tv",КИНО ТВ HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=aeb66589dcdbf45061b76eb52ed29ea8297e8e21
+
+#EXTINF:-1,Плюс Минус 16
+#EXTGRP:Общее
+https://media.16pm.ru:8588/live/index.m3u8
+
+#EXTINF:-1 group-title="Общее" tvg-id="piatnica",ПЯТНИЦА HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=10d62d03d9fd2a9e84f639ed40a42e6a13940fce
+
+#EXTINF:0 tvg-id="piatnica-pl2",Пятница +2
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://94.230.129.31:8080/Friday/index.m3u8
+
+#EXTINF:-1 group-title="Общее" tvg-id="russky-bestseller",Русский бестселлер
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?infohash=4a66f6256d4aafe9043ca46cb057e887ecf14980
+
+#EXTINF:-1,Советские Мультфильмы
+#EXTGRP:Общее
+http://fliss.ptech.by:8080/sovet_mult/index.m3u8?token=10171011Repa88Zzitop
+
+#EXTINF:-1 group-title="Общее" tvg-id="feniks-plus-kino",ФЕНИКС+КИНО
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=505d4c6259acfea0ee5d9b1f26f7badd447f69f6
+
+#EXTINF:-1 tvg-id="viju-tv1000-novella",Viju TV1000 Новелла
+#EXTGRP:Общее
+http://cdn.admuspeh.my/8973/video.m3u8?token=U6ZF52zaPkAxVCG6
+
+#EXTINF:-1,Just TV
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://fenixstream2.online/memfs/0ac46a4f-71ea-4bf7-bb62-312df327b6c8.m3u8
+
+#EXTINF:-1 group-title="Общее",TV1000 Русское кино
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=af4baf7f76a3057eeea815c90747860e9fec488a
+
+#EXTINF:-1 tvg-id="nash-kinopokaz" group-title="Общее",Наш Кинопоказ
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=ea3446c59eb4f6083c98a73e367b262e7e89c6ed
+
+#EXTINF:-1 group-title="Общее",Санкт-Петербург
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=5f1ce08c88cb0d1f367c126a972d1eae0ca994d8
+
+#EXTINF:-1 group-title="Общее" tvg-logo="https://i.ibb.co/MCPX1NK/1.png",Кино и сериалы
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-01.smil/tracks-v5a1/mono.m3u8
+
+#EXTINF:-1,Romance HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/8823/playlist.m3u8
+
+#EXTINF:-1,Star Cinema Россия
+#EXTGRP:Общее
+http://176.28.64.91:7550/udp/239.10.1.78:5000
+
+#EXTINF:-1 tvg-id="star-family",Star Family Россия
+#EXTGRP:Общее
+http://176.28.64.91:7550/udp/239.10.1.160:5000
+
+#EXTINF:-1,Легендарный 24
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://sevas.1tvcrimea.ru/legendarniy24.m3u8
+
+#EXTINF:-1,Родное Кино
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/179/tracks-v1a1/playlist.m3u8
+
+#EXTINF:-1,Время
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://178.217.72.66:8080/Vremya/video.m3u8
+
+#EXTINF:-1,Патриот
+#EXTGRP:Общее
+http://cdn.admuspeh.my/8285/video.m3u8?token=U6ZF52zaPkAxVCG6
+
+#EXTINF:0,Про Любовь HD
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=300552f346d9fe2dfd405f48fbafe084a95da563
+
+#EXTINF:-1,Душевное HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/172/tracks-v1a1/playlist.m3u8
+
+#EXTINF:-1,Наше HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=4f40b12ad32618adf3262143db8cc80ae686a5f0
+
+#EXTINF:-1 group-title="Общее" tvg-id="russky-detektiv", Русский детектив
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/136/tracks-v1a1/playlist.m3u8
+
+#EXTINF:-1,KinoJam 1
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/8194/playlist.m3u8
+
+#EXTINF:-1,Start Air
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/7876/playlist.m3u8
+
+#EXTINF:-1,Губерния (Самара)
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://live.guberniatv.cdnvideo.ru/guberniatv/guberniatv.sdp/playlist.m3u8
+
+#EXTINF:-1,ННТВ
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://live-nntv2.cdnvideo.ru/nntv2/cfd99gu0ai_nntv_tv/playlist.m3u8
+
+#EXTINF:-1,Bolt Россия
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://176.28.64.91:7550/udp/239.10.1.18:5000
+
+#EXTINF:-1,Телекафе
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://178.217.72.66:8080/Telekafe/video.m3u8
+
+#EXTINF:-1,НТС
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://air.nts-tv.ru/hd.m3u8
+
+#EXTINF:-1,СТС Love
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=89d423a7461c43a430108587424b161756973536
+
+#EXTINF:0,Домашний +2
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/manifest.m3u8?infohash=50496511e73c9ed46a3acc7d2e9931280a32e5db
+
+#EXTINF:0,Домашний +4
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/manifest.m3u8?id=fbcca13c9b289a1316d9da301352ff23f7d0c010
+
+#EXTINF:-1 group-title="Общее",Домашний HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://cdn.admuspeh.my/8062/video.m3u8?token=U6ZF52zaPkAxVCG6
+
+#EXTINF:0 tvg-id="tnt-pl2",ТНТ (+2)
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/1568/playlist.m3u8
+
+#EXTINF:0 tvg-id="tnt-pl4",ТНТ (+4)
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/1525/playlist.m3u8
+
+#EXTINF:0 tvg-id="tnt",ТНТ HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://178.217.72.66:8080/TNT_HD/video.m3u8
+
+#EXTINF:0,Звезда (+2)
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://94.230.129.31:8080/Zvezda/index.m3u8
+
+#EXTINF:0 audio-track="rus",Звезда (+4)
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://vod.tuva.ru:8080/zvezda/index.m3u8
+
+#EXTINF:-1,Звезда
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist_hdhigh.m3u8
+
+#EXTINF:-1 group-title="Общее", Звезда Плюс
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://176.28.64.91:7550/udp/239.10.1.86:5000
+
+#EXTINF:-1,Gold Line Island
+#EXTGRP:Общее
+http://cdn.admuspeh.my/8534/video.m3u8?token=U6ZF52zaPkAxVCG6
+
+#EXTINF:0 tvg-rec="0",MM Воронины HD
+#EXTGRP:Общее
+http://cdn.admuspeh.my/8620/video.m3u8?token=U6ZF52zaPkAxVCG6
+
+#EXTINF:-1,CineMan Сваты
+#EXTGRP:Общее
+http://cdn.admuspeh.my/8893/video.m3u8?token=U6ZF52zaPkAxVCG6
+
+#EXTINF:-1,Лекторий DОСТОЕВСКИЙ
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?infohash=75e4236c61c6398ceda6b97e6dcff04f8f035ce2&pid=1455
+
+#EXTINF:-1,Ultra HD Cinema
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=6c76dccd15ff935fb1442223529d1aecc8f515d8
+
+#EXTINF:-1,КИНО UHD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=038b448c810cad19a2a9e615d94696a23141e379
+
+#EXTINF:0,Победа
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://178.217.72.66:8080/pobeda/video.m3u8
+
+#EXTINF:-1,Соловьев Live
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://player.smotrim.ru/iframe/stream/live_id/985d5c7b-9727-4942-a4ba-a6e852caf0c1?e=1734364389&s=738
+
+#EXTINF:-1 group-title="Общее",МИР СЕРИАЛА HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/589/tracks-v1a1/playlist.m3u8
+
+#EXTINF:0,Русская Комедия
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=c33dc2a170db91a6b0c8bb1f9583b008122cdf8c
+
+#EXTINF:-1 group-title="Общее",ТНТ4 HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=da27959a3e9ee97647df5aadd056021099e2d845
+
+#EXTINF:-1 group-title="Общее",Кинохит
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/8849/playlist.m3u8
+
+
+#EXTINF:-1 group-title="Общее",CINEMA HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=3814b39d024f50efefb0a30cccf33bac16842328
+
+#EXTINF:-1,Мультиландия
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=78f1672c711f67c5588ecc96580f7524c0fb87fb
+
+#EXTINF:-1 group-title="Общее",Мульт
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=83392085bd6971ff98e8884913a51c3313126f7f
+
+#EXTINF:-, group-title="Общее",Start World
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://46.160.128.240:4022/udp/239.254.2.141:1234
+
+#EXTINF:-1 group-title="Общее",НАШЕ НОВОЕ КИНО
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.101.222.193:88/georgia_play.php?id=nashanovoekino
+
+#EXTINF:20,Fox
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.159.74.23:80/Fox/manifest.m3u8
+
+#EXTINF:-1 group-title="Общее",Fox Life HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/568/tracks-v1a1/playlist.m3u8
+
+#EXTINF:-1 group-title="Общее",ТВ3
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://178.217.72.66:8080/TV3/video.m3u8
+
+#EXTINF:-1 group-title="Общее",Viju+ MEGAHIT
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/141/tracks-v1a1/playlist.m3u8
+
+#EXTINF:-1 group-title="Общее",Viju+ Premiere
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/140/tracks-v1a1/playlist.m3u8
+
+#EXTINF:-1 group-title="Общее",Viju+ Serial HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=d13dd140058b7a528959e2b709aca4111b7cc076
+
+#EXTINF:-1 group-title="Общее",Viju TV1000 Русское
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/139/tracks-v1a1/playlist.m3u8
+
+#EXTINF:-1 group-title="Общее",Киносерия
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=f4fbf1c1f58b77f1343675b0aeb7b1c22feebbbd
+
+#EXTINF:-1 group-title="Общее",КИНОМИКС
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=3dba401ca5f2508ddfa955333e233d40d7f3572e
+
+#EXTINF:-1 group-title="Общее",Киносемья HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/875/playlist.m3u8
+
+#EXTINF:-1 group-title="Общее",ATV Kinoman
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://217.113.16.23/Kinoman/index.m3u8
+
+#EXTINF:-1 group-title="Общее",Кинопремьера HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/8846/playlist.m3u8
+
+#EXTINF:0,Че!
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/526/tracks-v1a1/playlist.m3u8
+
+#EXTINF:-1 group-title="Общее", Русский иллюзион
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=9f476ff8038d54604d17b15e25e57a041372cde1
+
+#EXTINF:-1 group-title="Общее", Россия К
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/0/kultura-hd/index.m3u8
+
+#EXTINF:-1 group-title="Общее", Viju TV1000 HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/137/tracks-v1a1/playlist.m3u8
+
+#EXTINF:0,Остросюжетное HD
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=6f294641e0d31c8c09e11a79bde0e2b2a28fb4f5
+
+#EXTINF:0,Премиальное HD
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=4bf6e4511111ef5f8946c75ff85d3591a809f131
+
+#EXTINF:0,Хит HD
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=3eb0fde3eb9b432b6a978742e73dccf4ec0c5b5d
+
+#EXTINF:0,Мужской
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/8850/playlist.m3u8
+
+#EXTINF:-1 group-title="Общее", Discovery HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://158.160.149.81:8080/2152/playlist.m3u8
+
+#EXTINF:0,Блокбастер HD
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/249/tracks-v1a1/playlist.m3u8
+
+#EXTINF:0,Наше Мужское HD
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=646e1bd5cccfef3d0926eee34eb3fd7e01430507
+
+#EXTINF:-1,Страшное HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=d47c7365f67b9b8169404e1c4d86fd698307fa15
+
+#EXTINF:-1,Шокирующее HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=a4d2d63c562696b5ef7731efb7c2df74d9183700
+
+#EXTINF:-1 tvg-id="360-podmoskovie", 360° HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://edge-tv-ll.facecast.io/evacoder_hls_hi/CkxfR1xNUAJwTgtXTBZTAJli/0.m3u8
+
+#EXTINF:0,Оружие
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=ac92a83d7e7903ee7b843e4a490d247ff357d1e9
+
+#EXTINF:-1 tvg-logo="http://epg.it999.ru/img2/5441.png" group-title="Общее",Твое ТВ HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://tvoetv.space:8080/tvoetv/index.m3u8
+
+#EXTINF:-1 group-title="Общее", Наука 2.0 HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://31.148.48.15:80/Nauka_2.0/index.m3u8?token=test
+
+#EXTINF:-1,Карусель
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=c008e67929d47855b43f7a9af7305a6c32504132
+
+#EXTINF:-1,2x2
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=ae0290d2b26b326c76a6842c1f62b643e29a6801
+
+
+#EXTINF:0,Nickelodeon HD
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/155/tracks-v1a1/playlist.m3u8
+
+#EXTINF:0 tvg-rec="3",Мульт HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=83392085bd6971ff98e8884913a51c3313126f7f
+
+#EXTINF:0 tvg-rec="3",Солнце
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://94.143.45.209:8080/24/mpegts?token=test
+
+#EXTINF:-1 tvg-id="o_" group-title="Общее",О!
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=f629f91eaeee18118080c0211516469495af04f2
+
+#EXTINF:0 tvg-rec="0",Ля-минор ТВ
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=e72eb5bd621666fdcb1cf7689ce9a1f66fe20c22
+
+#EXTINF:0 tvg-rec="0",МУЗ-ТВ HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://178.124.179.122:8088/MuzTV/index.m3u8
+
+#EXTINF:0 tvg-rec="0",RU TV HD
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://hls-03-video.webcaramba.com/rutv/live_1080/index.m3u8
+
+#EXTINF:-1 tvg-id="russian-musicbox" group-title="Общее", Russian MusicBox
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://50.7.88.58:6923/168/tracks-v1a1/playlist.m3u8
+
+#EXTINF:0,Москва 24
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://player.smotrim.ru/iframe/stream/live_id/efab3cbe-a29c-45f0-9596-5cb4f1ce7fbe?e=1734365208&s=360
+
+#EXTINF:-1 tvg-logo="http://epg.it999.ru/img2/1683.png" group-title="Общее",Россия 24
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/0/russia24-sd/index.m3u8
+
+#EXTINF:-1 group-title="Общее",Мир 24
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mir24_2500/playlist.m3u8
+
+#EXTINF:-1 group-title="Общее",Известия HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://hls-igi.cdnvideo.ru/igi/igi_hq/playlist.m3u8
+
+#EXTINF:0,Eurosport 1 HD
+#EXTGRP:Общее
+#EXTGRP:Общее
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=1b0bc4d4dcd609d3c092712e721392b199f50a62
+
+#EXTINF:-1 group-title="Общее", Eurosport 2 HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=6176281b9c46a5621a0e88524f8dc621f173b8e0
+
+#EXTINF:-1 tvg-id="match-tv" group-title="Общее", Матч! HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=a203f6b935a8ad8659c4c76c1d9c13afa6368ef2
+
+#EXTINF:-1 tvg-id="match-nash-sport" group-title="Общее",Матч! Страна HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=ef9c77bd94783448b8edb552109f5f15b2bd82d1
+
+#EXTINF:-1 tvg-id="match-boets" group-title="Общее",МАТЧ! БОЕЦ HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=822654b2c0db24d1de149cb21fdd44a3b968fbfa
+
+#EXTINF:-1 tvg-id="match-arena" group-title="Общее",МАТЧ! АРЕНА HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=a1d67cb505881b2b5bc58ce2af367e5e6d26cab5
+
+#EXTINF:-1 tvg-id="match-igra" group-title="Общее",МАТЧ! ИГРА HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=762e1d11f7d07029f316c6f61b8ef73289c6673c
+
+#EXTINF:-1 tvg-id="viasat-sport" group-title="Общее",Viju+ Sport HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://tmptv.sunduk.tv/CH131/index.m3u8
+
+#EXTINF:-1 tvg-id="kxl" group-title="Общее",КХЛ HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=aa6c193b9de1e6b6277e3075299fdeea925e2dc0
+
+#EXTINF:-1 tvg-id="kxl-hd" group-title="Общее",KHL Prime HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=dcda9de85f7d662c5c3c2efd74eca0fb5c6aab3b
+
+#EXTINF:-1 tvg-id="match-premier" group-title="Общее",Матч Премьер HD
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 4) ExoPlayer2/2.37
+http://45.139.184.148:6878/ace/getstream?id=4b7c5f21b435d79c823e47572655a9c157a3ba12
