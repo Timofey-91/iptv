@@ -27,7 +27,7 @@ jobs:
           pip install requests
 
       - name: Run Rutube updater script
-        run: python update_rutube.py
+        run: python update_m3u.py
 
       - name: Commit and push changes
         run: |
