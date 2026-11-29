@@ -18,13 +18,18 @@ channels_to_update = {
     "Discovery Channel": "6422d62f7e1f87bc3aec45b462cd89ea",
 }
 
-headers = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/120.0.0.0 Safari/537.36"
-    )
-}
+
+def build_headers(video_id):
+    return {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/120.0.0.0 Safari/537.36"
+        ),
+        "Accept": "application/json, text/plain, */*",
+        "Referer": f"https://rutube.ru/video/{video_id}/",
+        "Origin": "https://rutube.ru",
+    }
 
 
 def load_existing_config(path):
@@ -39,13 +44,23 @@ def load_existing_config(path):
         return {}
 
 
-def fetch_rutube_hls(video_id, timeout=15, retries=3):
+def fetch_rutube_hls(video_id, timeout=15, retries=4):
     url = f"https://rutube.ru/api/play/options/{video_id}/"
+    headers = build_headers(video_id)
     last_error = None
 
     for attempt in range(retries):
         try:
             response = requests.get(url, headers=headers, timeout=timeout)
+
+            if response.status_code == 404 and attempt < retries - 1:
+                time.sleep(2.0 * (attempt + 1))
+                last_error = requests.HTTPError(
+                    f"404 Client Error: Not Found for url: {url}",
+                    response=response,
+                )
+                continue
+
             response.raise_for_status()
             data = response.json()
 
@@ -83,7 +98,7 @@ def main():
         except Exception as e:
             print(f"❌ Не удалось обновить {name}: {e}")
 
-        time.sleep(0.5)
+        time.sleep(1.0)
 
     if config:
         with open(CONFIG_FILE, "w", encoding="utf-8") as f:
