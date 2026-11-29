@@ -3,9 +3,15 @@ import re
 
 # Каналы, которые нужно обновлять (название в EXTINF -> video_id на Rutube)
 channels_to_update = {
-    "Кино и жизнь": "09e51eefa939595a4ac67182c6fb3e4e",
-    "Киножелезо": "4965b7b928c4a143d708ab424be01d37",
-    "Среда": "5fa486bf465c8735fff9f41b372610cc"
+    "Epic Media Love": "21f3993ed8291b70208aa06c982c731f",
+    "Epic Media Plus": "0ed0696149c131d3a7349372d730d4e6",
+    "Apple TV+Action Time": "74bb437ef478a52f42198c50d4241dc7",
+    "Твой кинотеатр": "e08e513c4e33f52fce3a975b5cb6932c",
+    "Nickelodeon": "e902c1a059034a1537430b2aa5aedece",
+    "FOX": "bcf8e82a331067e567f765d65ed52b21",
+    "Fox Life": "f27b804a6f805cb66ff83d4930bd17ff",
+    "Фантастические фильмы": "54de765aeea96a73d23a24b4e2cab07d",
+    "Discovery Channel": "6422d62f7e1f87bc3aec45b462cd89ea"
 }
 
 headers = {
