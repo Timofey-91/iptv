@@ -47,3 +47,26 @@ def fetch_channel_stream(slug: str) -> str:
         raise RuntimeError(f"{slug}: поле url отсутствует в ответе")
 
     return stream_url
+
+
+def main() -> None:
+    print(f"CONFIG_PATH -> {os.path.abspath(CONFIG_PATH)}")
+    try:
+        with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+            config = json.load(f)
+    except FileNotFoundError:
+        config = {}
+
+    for ch in CHANNELS:
+        old_val = config.get(ch["key"])
+        new_val = fetch_channel_stream(ch["slug"])
+        config[ch["key"]] = new_val
+        print(f"{ch['key']}: было={old_val} -> стало={new_val}")
+
+    with open(CONFIG_PATH, "w", encoding="utf-8") as f:
+        json.dump(config, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+if __name__ == "__main__":
+    main()
