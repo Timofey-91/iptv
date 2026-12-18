@@ -1,10 +1,10 @@
 {
   "channels": {
     "viju-tv1000-novella": {
-      "url": "http://51.77.58.55:80/10114/index.m3u8?token=0C0BB8C458E3",
-      "source_header": "x-cors-redirect-1",
+      "url": "http://51.77.58.55:80/10114/tracks-v1a1/mono.m3u8?token=E19FA03F44CC",
+      "source_header": "playlist-body",
       "rogo_url": "https://rogoproxy.xyz/s2.00x00.es/10114/index.m3u8?token=0C0BB8C458E3",
-      "updated_at": "2026-12-18T13:53:45.768518+00:00"
+      "updated_at": "2026-12-18T13:55:30.008873+00:00"
     }
   }
 }
