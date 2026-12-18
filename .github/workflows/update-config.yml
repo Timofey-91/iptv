@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
 
       - name: Run config updater
-        run: python iptv/update_config.py
+        run: python update_config.py
 
       - name: Commit and push if config.json changed
         run: |
