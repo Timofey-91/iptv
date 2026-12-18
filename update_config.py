@@ -26,7 +26,6 @@ def fetch_text(url: str) -> str:
 
 
 def find_rogo_url(html: str) -> str | None:
-    # 1. Прямая ссылка на rogoproxy.xyz с каналом 10114 (и любым хвостом/токеном)
     m = re.search(
         r"https?://rogoproxy\.xyz/s2\.00x00\.es/10114[^\s\"'<>\\]+",
         html,
@@ -34,7 +33,6 @@ def find_rogo_url(html: str) -> str | None:
     if m:
         return m.group(0).replace("\\/", "/")
 
-    # 2. Если на странице лежит сырая ссылка на s2.00x00.es/10114...
     m = re.search(
         r"https?://s2\.00x00\.es/10114[^\s\"'<>\\]+",
         html,
@@ -53,16 +51,19 @@ def parse_redirect_header(value: str | None) -> str | None:
     return m.group(0) if m else None
 
 
-def pick_redirect_url(headers) -> tuple[str | None, str | None]:
-    r1 = parse_redirect_header(headers.get("x-cors-redirect-1"))
-    r2 = parse_redirect_header(headers.get("x-cors-redirect-2"))
-
-    # Берём x-cors-redirect-1, если он есть и не заглушка; иначе x-cors-redirect-2
-    for source, candidate in (("x-cors-redirect-1", r1), ("x-cors-redirect-2", r2)):
-        if candidate and "zaglushka" not in candidate.lower():
-            return candidate, source
-
-    return None, None
+def extract_verbatim_playlist_url(playlist_text: str, base_url: str) -> str | None:
+    """Копирует первую не-заглушечную ссылку на .m3u8 из тела ответа как есть."""
+    for raw_line in playlist_text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if "zaglushka" in line.lower():
+            continue
+        if ".m3u8" in line:
+            if line.startswith(("http://", "https://")):
+                return line
+            return urllib.request.urljoin(base_url, line)
+    return None
 
 
 def load_config(path: Path) -> dict:
@@ -83,17 +84,38 @@ def main() -> None:
 
     req = urllib.request.Request(rogo_url, headers=HEADERS, method="GET")
     with urllib.request.urlopen(req, timeout=15) as resp:
-        stream_url, source_header = pick_redirect_url(resp.headers)
+        headers = resp.headers
+        body = resp.read().decode("utf-8", errors="replace")
 
-    if not stream_url:
-        print("Пропущено: в x-cors-redirect-1 / x-cors-redirect-2 нет рабочей ссылки (или заглушка).")
+    r1 = parse_redirect_header(headers.get("x-cors-redirect-1"))
+    r2 = parse_redirect_header(headers.get("x-cors-redirect-2"))
+    fallback_header_url = None
+    source_header = None
+
+    for name, candidate in (("x-cors-redirect-1", r1), ("x-cors-redirect-2", r2)):
+        if candidate and "zaglushka" not in candidate.lower():
+            fallback_header_url = candidate
+            source_header = name
+            break
+
+    base_for_join = fallback_header_url or headers.get("x-final-url") or rogo_url
+    playlist_url = extract_verbatim_playlist_url(body, base_for_join)
+
+    if playlist_url:
+        stream_url = playlist_url
+        source_used = "playlist-body"
+    elif fallback_header_url:
+        stream_url = fallback_header_url
+        source_used = source_header
+    else:
+        print("Пропущено: нет рабочей ссылки ни в теле плейлиста, ни в заголовках редиректа.")
         return
 
     config = load_config(CONFIG_FILE)
     channels = config.setdefault("channels", {})
     channels[CHANNEL_KEY] = {
         "url": stream_url,
-        "source_header": source_header,
+        "source_header": source_used,
         "rogo_url": rogo_url,
         "updated_at": datetime.now(timezone.utc).isoformat(),
     }
@@ -102,7 +124,7 @@ def main() -> None:
         json.dumps(config, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Обновлён {CONFIG_FILE} [{source_header}]: {stream_url}")
+    print(f"Обновлён {CONFIG_FILE} [{source_used}]: {stream_url}")
 
 
 if __name__ == "__main__":
